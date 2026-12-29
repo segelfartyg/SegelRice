@@ -167,4 +167,4 @@ configuration {
   }
 }
 
-@theme "/usr/share/rofi/themes/gruvbox-light.rasi"
+@theme "~/.config/rofi/falu.rasi"

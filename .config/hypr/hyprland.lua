@@ -66,14 +66,14 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in  = 1,
-        gaps_out = 5,
+        gaps_in  = 3,
+        gaps_out = 8,
 
-        border_size = 3,
+        border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(0cab51aa)", "rgba(caffd9aa)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(d8453aee)", "rgba(f0a35eee)"}, angle = 45 },
+            inactive_border = "rgba(43201fcc)",
         },
 
         resize_on_border = true,
@@ -82,7 +82,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 5,
+        rounding       = 3,
         rounding_power = 2,
 
         active_opacity   = 1.0,
@@ -90,15 +90,15 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 14,
             render_power = 3,
-            color        = "rgba(1a1a1aee)",
+            color        = "rgba(10050799)",
         },
 
         blur = {
             enabled  = true,
-            size     = 3,
-            passes   = 1,
+            size     = 6,
+            passes   = 2,
             vibrancy = 0.1696,
         },
     },

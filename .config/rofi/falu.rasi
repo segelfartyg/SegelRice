@@ -1,0 +1,44 @@
+/* Falu */
+* {
+    ink:    #190b0df2;
+    slate:  #43201f;
+    muted:  #b8958c;
+    foam:   #f3e4d7;
+    falu:  #bd362e;
+    lamp:  #f0a35e;
+
+    font: "Lilex Nerd Font 11";
+    background-color: transparent;
+    text-color: @foam;
+}
+window {
+    width: 560px;
+    background-color: @ink;
+    border: 2px;
+    border-color: @falu;
+    border-radius: 3px;
+    padding: 14px;
+}
+mainbox { spacing: 12px; }
+inputbar {
+    background-color: @slate;
+    border-radius: 3px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+prompt { text-color: @lamp; }
+entry {
+    placeholder: "Search";
+    placeholder-color: @muted;
+    cursor-color: @lamp;
+}
+listview { lines: 9; spacing: 3px; scrollbar: false; }
+element { padding: 8px 12px; border-radius: 3px; spacing: 10px; }
+element selected { background-color: @falu; }
+element-text { text-color: inherit; highlight: bold; }
+element-icon { size: 1.2em; }
+element selected.normal, element selected.active { text-color: #fff5ec; }
+element normal.urgent, element alternate.urgent { text-color: @lamp; }
+element selected.urgent { background-color: @lamp; text-color: #190b0d; }
+message, error-message { padding: 8px; }

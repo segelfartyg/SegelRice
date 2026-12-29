@@ -1,98 +1,90 @@
+/* Falu */
+@define-color ink    #190b0d;
+@define-color timber #43201f;
+@define-color muted  #b8958c;
+@define-color trim   #f3e4d7;
+@define-color falu   #bd362e;
+@define-color lamp   #f0a35e;
+
 * {
     border: none;
     border-radius: 0;
-    font-family:'AdwaitaSans', FontAwesome;
+    font-family: 'Lilex Nerd Font Propo', 'Font Awesome 7 Free', sans-serif;
     font-size: 13px;
     min-height: 0;
 }
 
+/* Full-width beam with a painted edge */
 window#waybar {
-    background: linear-gradient(120deg, rgba(0, 0, 0, 0.308) 0%, rgba(0, 0, 0, 0.308)50%, rgba(0, 0, 0, 0.308) 100%);
-    border-bottom: 1px solid rgba(0, 37, 65, 0.25);
-    color: white;
+    background: alpha(@ink, 0.9);
+    border-bottom: 2px solid @falu;
+    color: @trim;
 }
 
-tooltip {
-  background: rgba(43, 48, 59, 0.5);
-  border: 1px solid rgba(100, 114, 125, 0.5);
+tooltip,
+menu {
+    background: @ink;
+    border: 1px solid @falu;
+    border-radius: 3px;
 }
-tooltip label {
-  color: white;
+tooltip label,
+menu menuitem {
+    color: @trim;
 }
-
-/* -----------------------------------------------------
- * Workspaces
- * ----------------------------------------------------- */
-
- #workspaces {
-    border: 0px;
-    font-size: 14px;
-    color: red;
+menu menuitem:hover {
+    background: @falu;
+    color: @trim;
 }
 
 #workspaces button {
-    border: 0px;
-    /* margin:4px 5px 4px 0px;
-    padding:0px 4px 0px 4px; */
-    color: black;
-    transition: all 0.5s ease-in-out;
+    color: @muted;
+    padding: 0 10px;
+    transition: all 0.2s ease-in-out;
 }
-
 #workspaces button.active {
-    color: black;
-    background: rgb(91, 175, 91);
+    color: #fff5ec;
+    background: @falu;
 }
-
+#workspaces button.urgent {
+    color: @ink;
+    background: @lamp;
+}
 #workspaces button:hover {
-    color: white;
-    background: grey;
-    border-radius: 15px;
+    color: @trim;
+    background: @timber;
+    box-shadow: none;
+    text-shadow: none;
 }
-#pulseaudio{
-    padding: 0 20px;
-}
-#battery {
-    padding: 0 20px;
-    color: white;
-}
+
 #clock {
-    padding: 1px;
-}
-#network {
-margin-right: 10px;
-} 
-
-#mode {
-    background: #64727D;
-    border-bottom: 3px solid white;
+    color: @trim;
+    font-weight: bold;
+    padding: 0 12px;
 }
 
+#pulseaudio,
+#network,
+#language,
 #battery {
-    color: white;
+    padding: 0 8px;
 }
-
-#battery.charging {
-    color: white;
+#network { color: @lamp; }
+#network.disconnected { color: @muted; }
+#language { color: @muted; }
+#battery.charging { color: @lamp; }
+#custom-power {
+    color: #e5554a;
+    padding: 0 12px 0 6px;
 }
 
 @keyframes blink {
     to {
-        background-color: #ffffff;
-        color: black;
+        color: @ink;
+        background-color: @lamp;
     }
 }
-
-
-#battery.warning:not(.charging) {
-    background: #f53c3c;
-    color: white;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-#custom-power{
-    padding: 0 10px 0 0;
+#battery.warning:not(.charging) { color: @lamp; }
+#battery.critical:not(.charging) {
+    color: @lamp;
+    animation: blink 0.8s steps(12) infinite alternate;
 }
