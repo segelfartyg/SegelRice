@@ -112,25 +112,25 @@ hl.config({
 -- Animation "Falu": springy timber, slow lamplight fades
 -- Lower damping = more bounce, higher stiffness = faster.
 -- -----------------------------------------------------
-hl.curve("timber", { type = "spring", mass = 1, stiffness = 190, damping = 19 }) -- small bounce
-hl.curve("water",  { type = "spring", mass = 1, stiffness = 150, damping = 22 }) -- smooth glide
+hl.curve("timber", { type = "spring", mass = 1, stiffness = 530, damping = 32 }) -- small bounce
+hl.curve("water",  { type = "spring", mass = 1, stiffness = 420, damping = 37 }) -- smooth glide
 hl.curve("lamp",   { type = "bezier", points = { {0.25, 0.6}, {0.3, 1} } })
 hl.curve("leave",  { type = "bezier", points = { {0.4, 0},    {1, 0.6} } })
 
 -- Windows rise from the bottom, sink away when closed, bounce when moved
 hl.animation({ leaf = "windowsIn",   enabled = true, speed = 4, spring = "timber", style = "slide bottom" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2, bezier = "leave",  style = "slide bottom" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1.2, bezier = "leave",  style = "slide bottom" })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, spring = "timber" })
 
 -- Focus colour warms up gradually, and the gradient turns with it
-hl.animation({ leaf = "border",      enabled = true, speed = 6, bezier = "lamp" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "lamp" })
-hl.animation({ leaf = "fadeIn",      enabled = true, speed = 4, bezier = "lamp" })
-hl.animation({ leaf = "fadeOut",     enabled = true, speed = 2, bezier = "leave" })
+hl.animation({ leaf = "border",      enabled = true, speed = 3, bezier = "lamp" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 4, bezier = "lamp" })
+hl.animation({ leaf = "fadeIn",      enabled = true, speed = 2, bezier = "lamp" })
+hl.animation({ leaf = "fadeOut",     enabled = true, speed = 1.2, bezier = "leave" })
 
 -- Rofi drops down from the bar
 hl.animation({ leaf = "layersIn",  enabled = true, speed = 4, spring = "water", style = "slide top" })
-hl.animation({ leaf = "layersOut", enabled = true, speed = 2, bezier = "leave", style = "slide top" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.2, bezier = "leave", style = "slide top" })
 
 -- Workspaces drift a short way and cross-fade
 hl.animation({ leaf = "workspaces",       enabled = true, speed = 4, spring = "water",  style = "slidefade 25%" })
