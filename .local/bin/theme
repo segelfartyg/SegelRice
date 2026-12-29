@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Switch desktop themes. Each theme is a branch in the dotfiles repo.
+#   theme            list themes
+#   theme <name>     switch to a theme
+#   theme toggle     jump back to the previous theme
+#   theme diff [a b] compare two themes (default: master vs current)
+
+dotfiles() { /usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@"; }
+die() { echo "theme: $*" >&2; exit 1; }
+
+# A usable theme must carry the config Hyprland actually loads.
+usable() { dotfiles cat-file -e "$1:.config/hypr/hyprland.lua" 2>/dev/null; }
+
+reload() {
+    local wall
+    wall=$(sed -nE 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$HOME/.config/hypr/hyprpaper.conf" | head -1)
+    hyprctl reload >/dev/null || echo "theme: hyprland reload failed" >&2
+    pkill -USR2 -x waybar || echo "theme: waybar is not running" >&2
+    pkill -USR1 -x kitty
+    if [[ -n $wall ]]; then
+        local out mon
+        for mon in $(hyprctl monitors | awk '/^Monitor/ {print $2}'); do
+            out=$(hyprctl hyprpaper wallpaper "$mon,$wall,cover" 2>&1)
+            [[ $out == *rror* ]] && echo "theme: wallpaper on $mon: $out" >&2
+        done
+    fi
+    return 0
+}
+
+switch() {
+    dotfiles show-ref --verify --quiet "refs/heads/$1" || die "no theme called '$1'"
+    usable "$1" || die "'$1' has no hyprland.lua (it predates the Lua config), so switching would break the desktop"
+    dotfiles diff --quiet HEAD || die "you have uncommitted dotfile changes; commit or stash them first (dotfiles status)"
+    dotfiles checkout --quiet "$1" || exit 1
+    reload
+    echo "theme: $1"
+}
+
+main() {
+    cd "$HOME" || exit 1
+    local current prev b
+    current=$(dotfiles symbolic-ref --short HEAD)
+    case "${1:-list}" in
+        list)
+            for b in $(dotfiles for-each-ref --format='%(refname:short)' refs/heads); do
+                if [[ $b == "$current" ]]; then echo "* $b"
+                elif usable "$b"; then echo "  $b"
+                else echo "  $b (outdated, cannot switch)"; fi
+            done ;;
+        toggle)
+            prev=$(dotfiles rev-parse --abbrev-ref '@{-1}' 2>/dev/null) || die "no previous theme yet"
+            switch "$prev" ;;
+        diff) dotfiles diff "${2:-master}" "${3:-$current}" -- ':!*.jpg' ':!*.png' ':!*.svg' ;;
+        -h|--help) sed -n '2,6s/^# \{0,1\}//p' "$0" ;;
+        *) switch "$1" ;;
+    esac
+}
+
+# main + exit on one line: git may replace this file during checkout
+main "$@"; exit
