@@ -40,13 +40,13 @@
 # # part of the value. For example, this will have a value of "#123abc":
  background = #0b1420
  foreground = #d9e4ea
- cursor-color = #e6ae5c
- selection-background = #e6ae5c
+ cursor-color = #8fd67f
+ selection-background = #8fd67f
  selection-foreground = #0b1420
  palette = 0=#1a2a3d
  palette = 1=#e07a66
  palette = 2=#8fbf8a
- palette = 3=#e6ae5c
+ palette = 3=#d6d27a
  palette = 4=#6ea3d8
  palette = 5=#a493d6
  palette = 6=#5fb3b3
@@ -54,7 +54,7 @@
  palette = 8=#5d7489
  palette = 9=#f09a88
  palette = 10=#abd6a6
- palette = 11=#f2c98a
+ palette = 11=#e8e5a0
  palette = 12=#93bfe8
  palette = 13=#c0b2ea
  palette = 14=#86d0cf

@@ -3,7 +3,7 @@
 @define-color slate  #22344a;
 @define-color muted  #8ba0b3;
 @define-color foam   #d9e4ea;
-@define-color brass  #e6ae5c;
+@define-color moss  #8fd67f;
 @define-color teal   #5fb3b3;
 @define-color coral  #e07a66;
 
@@ -25,7 +25,7 @@ window#waybar {
 .modules-center,
 .modules-right {
     background: alpha(@ink, 0.82);
-    border: 1px solid alpha(@brass, 0.28);
+    border: 1px solid alpha(@moss, 0.28);
     border-radius: 12px;
     padding: 0 6px;
 }
@@ -33,7 +33,7 @@ window#waybar {
 tooltip,
 menu {
     background: @ink;
-    border: 1px solid alpha(@brass, 0.4);
+    border: 1px solid alpha(@moss, 0.4);
     border-radius: 10px;
 }
 tooltip label,
@@ -42,7 +42,7 @@ menu menuitem {
 }
 menu menuitem:hover {
     background: @slate;
-    color: @brass;
+    color: @moss;
 }
 
 #workspaces button {
@@ -54,7 +54,7 @@ menu menuitem:hover {
 }
 #workspaces button.active {
     color: @ink;
-    background: @brass;
+    background: @moss;
 }
 #workspaces button.urgent {
     color: @ink;
@@ -68,7 +68,7 @@ menu menuitem:hover {
 }
 
 #clock {
-    color: @brass;
+    color: @moss;
     font-weight: bold;
     padding: 0 12px;
 }
@@ -94,7 +94,7 @@ menu menuitem:hover {
         background-color: @coral;
     }
 }
-#battery.warning:not(.charging) { color: @brass; }
+#battery.warning:not(.charging) { color: #d6d27a; }
 #battery.critical:not(.charging) {
     color: @coral;
     border-radius: 8px;

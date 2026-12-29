@@ -72,7 +72,7 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(e6ae5cee)", "rgba(5fb3b3ee)"}, angle = 45 },
+            active_border   = { colors = {"rgba(8fd67fee)", "rgba(5fb3b3ee)"}, angle = 45 },
             inactive_border = "rgba(22344acc)",
         },
 
