@@ -1,8 +1,8 @@
 /* Falu */
-@define-color ink    #190b0d;
-@define-color timber #43201f;
-@define-color muted  #b8958c;
-@define-color trim   #f3e4d7;
+@define-color ink    #0d0d0d;
+@define-color timber #262626;
+@define-color muted  #8c8c8c;
+@define-color trim   #e8e4e0;
 @define-color falu   #bd362e;
 @define-color lamp   #f0a35e;
 
@@ -14,17 +14,17 @@
     min-height: 0;
 }
 
-/* Full-width beam with a painted edge */
+/* Black bar; red only marks the active workspace and power */
 window#waybar {
-    background: alpha(@ink, 0.9);
-    border-bottom: 2px solid @falu;
+    background: alpha(@ink, 0.96);
+    border-bottom: 1px solid @timber;
     color: @trim;
 }
 
 tooltip,
 menu {
     background: @ink;
-    border: 1px solid @falu;
+    border: 1px solid @timber;
     border-radius: 3px;
 }
 tooltip label,
@@ -32,7 +32,7 @@ menu menuitem {
     color: @trim;
 }
 menu menuitem:hover {
-    background: @falu;
+    background: @timber;
     color: @trim;
 }
 
@@ -42,8 +42,9 @@ menu menuitem:hover {
     transition: all 0.2s ease-in-out;
 }
 #workspaces button.active {
-    color: #fff5ec;
-    background: @falu;
+    color: #ffffff;
+    background: transparent;
+    box-shadow: inset 0 -2px @falu;
 }
 #workspaces button.urgent {
     color: @ink;
@@ -52,7 +53,6 @@ menu menuitem:hover {
 #workspaces button:hover {
     color: @trim;
     background: @timber;
-    box-shadow: none;
     text-shadow: none;
 }
 
@@ -68,7 +68,7 @@ menu menuitem:hover {
 #battery {
     padding: 0 8px;
 }
-#network { color: @lamp; }
+#network { color: @trim; }
 #network.disconnected { color: @muted; }
 #language { color: @muted; }
 #battery.charging { color: @lamp; }

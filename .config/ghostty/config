@@ -38,28 +38,28 @@
 # # Any line beginning with a # is a comment. It's not possible to put
 # # a comment after a config option, since it would be interpreted as a
 # # part of the value. For example, this will have a value of "#123abc":
- background = #190b0d
- foreground = #f3e4d7
- cursor-color = #f0a35e
- selection-background = #f0a35e
- selection-foreground = #190b0d
- palette = 0=#35191b
+ background = #0d0d0d
+ foreground = #e8e4e0
+ cursor-color = #e5554a
+ selection-background = #3a3a3a
+ selection-foreground = #ffffff
+ palette = 0=#1f1f1f
  palette = 1=#e5554a
  palette = 2=#9dad6f
  palette = 3=#f0a35e
  palette = 4=#8fa3b8
  palette = 5=#cf8296
  palette = 6=#86aea0
- palette = 7=#dcc8ba
- palette = 8=#8f6a65
+ palette = 7=#c9c6c3
+ palette = 8=#6f6f6f
  palette = 9=#ff8175
  palette = 10=#bccb8e
  palette = 11=#ffc78a
  palette = 12=#b0c2d4
  palette = 13=#e8a5b5
  palette = 14=#a9cbbf
- palette = 15=#fff5ec
- background-opacity = 0.85
+ palette = 15=#ffffff
+ background-opacity = 0.94
  window-padding-x = 10
  window-padding-y = 10
  font-size = 9.0
