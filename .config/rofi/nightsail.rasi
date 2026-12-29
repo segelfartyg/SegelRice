@@ -1,0 +1,44 @@
+/* Nightsail */
+* {
+    ink:    #0b1420f0;
+    slate:  #22344a;
+    muted:  #8ba0b3;
+    foam:   #d9e4ea;
+    brass:  #e6ae5c;
+    coral:  #e07a66;
+
+    font: "Lilex Nerd Font 11";
+    background-color: transparent;
+    text-color: @foam;
+}
+window {
+    width: 560px;
+    background-color: @ink;
+    border: 2px;
+    border-color: @brass;
+    border-radius: 12px;
+    padding: 14px;
+}
+mainbox { spacing: 12px; }
+inputbar {
+    background-color: @slate;
+    border-radius: 8px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+prompt { text-color: @brass; }
+entry {
+    placeholder: "Search";
+    placeholder-color: @muted;
+    cursor-color: @brass;
+}
+listview { lines: 9; spacing: 3px; scrollbar: false; }
+element { padding: 8px 12px; border-radius: 8px; spacing: 10px; }
+element selected { background-color: @brass; }
+element-text { text-color: inherit; highlight: bold; }
+element-icon { size: 1.2em; }
+element selected.normal, element selected.active { text-color: #0b1420; }
+element normal.urgent, element alternate.urgent { text-color: @coral; }
+element selected.urgent { background-color: @coral; text-color: #0b1420; }
+message, error-message { padding: 8px; }
