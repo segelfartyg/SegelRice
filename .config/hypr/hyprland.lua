@@ -109,30 +109,32 @@ hl.config({
 })
 
 -- -----------------------------------------------------
--- Animation "Fast"
--- credit https://github.com/mylinuxforwork/dotfiles
+-- Animation "Falu": springy timber, slow lamplight fades
+-- Lower damping = more bounce, higher stiffness = faster.
 -- -----------------------------------------------------
-local function bezier(name, x0, y0, x1, y1)
-    hl.curve(name, { type = "bezier", points = { {x0, y0}, {x1, y1} } })
-end
+hl.curve("timber", { type = "spring", mass = 1, stiffness = 190, damping = 19 }) -- small bounce
+hl.curve("water",  { type = "spring", mass = 1, stiffness = 150, damping = 22 }) -- smooth glide
+hl.curve("lamp",   { type = "bezier", points = { {0.25, 0.6}, {0.3, 1} } })
+hl.curve("leave",  { type = "bezier", points = { {0.4, 0},    {1, 0.6} } })
 
-bezier("linear",        0,    0,    1,    1)
-bezier("md3_standard",  0.2,  0,    0,    1)
-bezier("md3_decel",     0.05, 0.7,  0.1,  1)
-bezier("md3_accel",     0.3,  0,    0.8,  0.15)
-bezier("overshot",      0.05, 0.9,  0.1,  1.1)
-bezier("crazyshot",     0.1,  1.5,  0.76, 0.92)
-bezier("hyprnostretch", 0.05, 0.9,  0.1,  1.0)
-bezier("fluent_decel",  0.1,  1,    0,    1)
-bezier("easeInOutCirc", 0.85, 0,    0.15, 1)
-bezier("easeOutCirc",   0,    0.55, 0.45, 1)
-bezier("easeOutExpo",   0.16, 1,    0.3,  1)
+-- Windows rise from the bottom, sink away when closed, bounce when moved
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 4, spring = "timber", style = "slide bottom" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2, bezier = "leave",  style = "slide bottom" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, spring = "timber" })
 
-hl.animation({ leaf = "windows",          enabled = true, speed = 3,   bezier = "md3_decel",   style = "popin 60%" })
-hl.animation({ leaf = "border",           enabled = true, speed = 10,  bezier = "default" })
-hl.animation({ leaf = "fade",             enabled = true, speed = 2.5, bezier = "md3_decel" })
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 3.5, bezier = "easeOutExpo", style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3,   bezier = "md3_decel",   style = "slidevert" })
+-- Focus colour warms up gradually, and the gradient turns with it
+hl.animation({ leaf = "border",      enabled = true, speed = 6, bezier = "lamp" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "lamp" })
+hl.animation({ leaf = "fadeIn",      enabled = true, speed = 4, bezier = "lamp" })
+hl.animation({ leaf = "fadeOut",     enabled = true, speed = 2, bezier = "leave" })
+
+-- Rofi drops down from the bar
+hl.animation({ leaf = "layersIn",  enabled = true, speed = 4, spring = "water", style = "slide top" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 2, bezier = "leave", style = "slide top" })
+
+-- Workspaces drift a short way and cross-fade
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 4, spring = "water",  style = "slidefade 25%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, spring = "timber", style = "slidefadevert 40%" })
 
 -- "Smart gaps" / "No gaps when only" — uncomment all if you wish to use that.
 -- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
